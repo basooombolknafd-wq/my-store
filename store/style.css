@@ -1,0 +1,289 @@
+* {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+img, .product-img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* تنسيقات عامة للخطوط والألوان */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #faf8fa;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #e3ece4;
+    border-bottom: 2px solid #d2ded3;
+}
+
+header h1 {
+    margin: 0;
+    color: #4a6741;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    color: #666;
+}
+
+/* تنسيق شريط أزرار الأقسام */
+.categories-nav {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.btn {
+    background-color: #fff;
+    border: 2px solid #4a6741;
+    color: #4a6741;
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover,
+.btn.active {
+    background-color: #4a6741;
+    color: #fff;
+}
+
+/* تنسيق شبكة المنتجات */
+.products-container {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* بطاقة المنتج */
+.product-card {
+    display: inline-block;
+    background: #222;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    width: 280px;
+    margin: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: right;
+    vertical-align: top;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 255, 0, 0.4);
+    border-color: #00ff00;
+}
+
+/* مكان الصورة داخل البطاقة */
+.product-img {
+    width: 100%;
+    height: 200px;
+    background-color: #e9e9e9;
+    border-radius: 8px;
+    /* التعديل باش الصورة تدي الحجم كامل وماتتقصش */
+    background-size: cover;
+    background-position: center;
+}
+
+.product-card h3 {
+    margin: 15px 0 10px 0;
+    color: #4a6741;
+}
+
+.product-card p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.4;
+}
+
+.product-footer {
+    display: block;
+    margin-top: 15px;
+    border-top: 1px solid #f5f5f5;
+    padding-top: 10px;
+}
+
+.price {
+    font-weight: bold;
+    color: #b27a4d;
+    font-size: 18px;
+}
+
+/* شارات متوفر أو خلاصت الكمية */
+.status {
+    float: left;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.status.available {
+    background-color: #e2f3e5;
+    color: #2e7d32;
+}
+
+.status.out {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* تنسيق النافذة المنبثقة (Modal) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: #faf8f5;
+    margin: 5% auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+.modal-img-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: #e9e9e9;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    /* التعديل باش الصورة تدي الحجم كامل وماتتقصش */
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- إضافات جديدة لنموذج الطلب (Form) --- */
+
+#order-form input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box; /* باش مايخرجش على الإطار */
+    font-size: 14px;
+}
+
+/* تنسيق زر المسنجر/تأكيد الطلب */
+.order-btn {
+    display: block;
+    width: 100%;
+    background-color: #0084ff;
+    color: white;
+    padding: 12px 30px;
+    border: none; /* لأنو أصبح button */
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    background-color: #006bce;
+}
+.search-container {
+    text-align: center;
+    padding: 20px;
+}
+
+#search-input {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+}
+theme-btn {
+    background-color: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+/* الوضع الليلي*/
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+body.dark-mode header {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+body.dark-mode .btn {
+    background-color: #333;
+    color: #ffffff;
+}
+.ios-style {
+    background: rgba(255, 255, 255, 0.7); /* لون أبيض شفاف */
+    backdrop-filter: blur(15px);         /* خاصية البلور (الضباب) */
+    -webkit-backdrop-filter: blur(15px);  /* عشان تشتغل في سفاري وسامسونج */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* حواف خفيفة */
+    border-radius: 20px;                /* زوايا دائرية بستايل الآيفون */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1); /* ظل ناعم */
+}
+/* تنسيق خاص بالهواتف (الشاشات الصغيرة) */
+@media (max-width: 600px) {
+    .products-container {
+        display: grid;
+        grid-template-columns: 1fr; /* عمود واحد فقط */
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    h1 { font-size: 24px; }
+    
+    .modal-content {
+        width: 90%; /* المودال يدي أغلب مساحة الشاشة */
+        margin: 10% auto;
+    }
+}
+
+/* تنسيق خاص بالأجهزة الكبيرة */
+@media (min-width: 601px) {
+    .products-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3 أعمدة في البيسي */
+        gap: 20px;
+        padding: 20px;
+    }
+}

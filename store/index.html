@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر طبيعي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>لمسة طبيعية</h1>
+        <p>صابون طبيعي ومواد العناية بالبشرة في المنزل</p>
+        <button onclick="toggleDarkMode()" class="theme-btn">🌙</button>
+    </header>
+
+    <nav class="categories-nav">
+        <button class="btn active" onclick="filterProducts('all')">الكل</button>
+        <button class="btn" onclick="filterProducts('face')">العناية بالوجه</button>
+        <button class="btn" onclick="filterProducts('body')">العناية بالجسم</button>
+    </nav>
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="ابحث عن نوع الصابون..." onkeyup="searchProducts()">
+    </div>
+    <main id="products-grid" class="products-container"></main>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-img" class="modal-img-placeholder"></div>
+            <h2 id="modal-name"></h2>
+            <p id="modal-desc"></p>
+            <h3 id="modal-price"></h3>
+            <form id="order-form">
+                <input type="text" id="cust-name" placeholder="الاسم الكامل" required>
+                <input type="text" id="cust-phone" placeholder="رقم الهاتف" required>
+                <input type="text" id="cust-address" placeholder="العنوان (الولاية/البلدية)" required>
+                <button type="submit" class="order-btn">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
